@@ -3,3 +3,41 @@ MLeap is here to help you deploy your Spark transformers and pipelines into prod
 ## Tutorials
 
 * [Setting up a Spark 2.0 notebook with MLeap an Toree](https://github.com/combust-ml/mleap/wiki/Setting-up-a-Spark-2.0-notebook-with-MLeap-an-Toree)
+
+
+## Supported Transformers
+
+### Features
+
+* Bucketizer
+* ElementwiseProduct
+* HashingTermFrequency
+* MaxAbsScaler
+* MinMaxScaler
+* Normalizer
+* OneHotEncoder
+* ReverseStringIndexer
+* StandardScaler
+* StringIndexer
+* Tokenizer
+* VectorAssembler
+
+### Classification
+
+* DecisionTreeClassifier
+* GradientBoostedTreeClassifier
+* LogisticRegression
+* OneVsRest
+* RandomForestClassifier
+* SupportVectorMachine
+
+### Regression
+
+* DecisionTreeRegression
+* GradientBoostedTreeRegression
+* LinearRegression
+* RandomForestRegression
+
+### Linear Algebra
+
+* CholeskyDecomposition
