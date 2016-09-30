@@ -52,6 +52,6 @@ Then in your notebook, you can include the jars by using AddDeps Magics:
  If you want to use the release version, then use this AddDeps Magic:
  
  ```
- %AddDeps ml.combust.mleap mleap-spark_2.11 0.2.0 —transitive
+ %AddDeps ml.combust.mleap mleap-spark_2.11 0.2.0 --transitive
  ```
  
