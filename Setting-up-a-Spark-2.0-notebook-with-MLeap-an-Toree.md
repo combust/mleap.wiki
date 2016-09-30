@@ -32,7 +32,7 @@ $ cd dist/toree-pip
 
 $ pip install toree-0.2-dev.tar.gz
 
-SPARK_HOME=$HOME/Lib/Spark jupyter install toree
+SPARK_HOME=<path to spark> jupyter install toree
 ```
 
 ### Launch Notebook and Include MLeap
