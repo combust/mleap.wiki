@@ -7,7 +7,7 @@ For adding custom transformers, look here (to-add).
 
 ####mleap-core
 
-Create a case class that implements the `createTransformFunc` of the spark transformer. The case class should have the `apply` method that executes the transformer.
+Create a case class that implements the `createTransformFunc` or `transform` method of the spark transformer. The case class should have the `apply` method that executes the transformer.
 
 Note 1: Spark transformers that have inputs/outputs of `Seq[]` should be implemented with `Array[]` instead. 
 
