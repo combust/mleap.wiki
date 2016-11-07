@@ -37,21 +37,19 @@ SPARK_HOME=<path to spark> jupyter toree install
 
 ### Launch Notebook and Include MLeap
 
-If you built MLeap locally, you should first publish your jars to .m2:
+The most error-proof way to add mleap to your project is to modify the kernel directly (or create a new one for Toree and Spark 2.0).
 
-```bash
-sbt publishM2
+Kernel config files are typically located in `/usr/local/share/jupyter/kernels/apache_toree_scala/kernel.json`
+
+Go ahead and add or modify `__TOREE_SPARK_OPTS_` like so:
+```json
+"__TOREE_SPARK_OPTS__": "--packages com.databricks:spark-avro_2.11:3.0.1,ml.combust.mleap:mleap-spark_2.11:0.4.0", 
 ```
 
-Then in your notebook, you can include the jars by using AddDeps Magics:
-
- ```
- %AddDeps ml.combust.mleap mleap-spark_2.11 0.1-SNAPSHOT --transitive --repository file:///<path to .m2 directory>
- ```
+An alternative way is to use AddDeps Magics, but we've run into dependency collisions, so do so at your own risk:
  
- If you want to use the release version, then use this AddDeps Magic:
  
  ```
- %AddDeps ml.combust.mleap mleap-spark_2.11 0.2.0 --transitive
+ %AddDeps ml.combust.mleap mleap-spark_2.11 0.3.0 --transitive
  ```
  
