@@ -50,6 +50,6 @@ An alternative way is to use AddDeps Magics, but we've run into dependency colli
  
  
  ```
- %AddDeps ml.combust.mleap mleap-spark_2.11 0.3.0 --transitive
+ %AddDeps ml.combust.mleap mleap-spark_2.11 0.4.0 --transitive
  ```
  
