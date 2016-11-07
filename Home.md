@@ -16,6 +16,7 @@ MLeap is here to help you deploy your Spark transformers and pipelines into prod
 * MinMaxScaler
 * Normalizer
 * OneHotEncoder
+* PolynomialExpansion
 * ReverseStringIndexer
 * StandardScaler
 * StringIndexer
