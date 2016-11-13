@@ -30,7 +30,7 @@ $ make release
 
 $ cd dist/toree-pip
 
-$ pip install toree-0.2.0.dev1.tar.gz
+$ pip install .
 
 SPARK_HOME=<path to spark> jupyter toree install
 ```
