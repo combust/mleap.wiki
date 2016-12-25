@@ -45,7 +45,7 @@ MLeap is here to help you deploy your Spark transformers and pipelines into prod
 | DecisionTreeClassifier       | x |  |  |
 | GradientBoostedTreeClassifier   | x |  |  |
 | LogisticRegression       | x | x |  |
-| LogisticRegressionCv       | x |  |  |
+| LogisticRegressionCv       | x | x |  |
 | NaiveBayesClassifier       | x |  |  |
 | OneVsRest       | x | x |  |
 | RandomForestClassifier       | x |  |  |
