@@ -16,35 +16,49 @@ MLeap is here to help you deploy your Spark transformers and pipelines into prod
 
 ### Features
 
-* Bucketizer
-* ElementwiseProduct
-* HashingTermFrequency
-* MaxAbsScaler
-* MinMaxScaler
-* Normalizer
-* OneHotEncoder
-* PolynomialExpansion
-* ReverseStringIndexer
-* StandardScaler
-* StringIndexer
-* Tokenizer
-* VectorAssembler
+| Transformer        | Spark           | Scikit-Learn  | TensorFlow |
+| ------------- |:-------------:| -----:| -----:|
+| Binarizer       | x | x |  |
+| Bucketizer       | x |   |  |
+| ElementwiseProduct       | x | x |  |
+| HashingTermFrequency   | x | x |  |
+| Imputer   | x | x |  |
+| Interaction   | x | x |  |
+| MaxAbsScaler   | x |   |  |
+| MinMaxScaler   | x | x |  |
+| Ngram   | x |   |  |
+| Normalizer   | x |   |  |
+| OneHotEncoder   | x | x |  |
+| PCA   | x |  |  |
+| PolynomialExpansion   | x | x |  |
+| ReverseStringIndexer   | x | x |  |
+| StandardScaler   | x | x |  |
+| StopWordsRemover   | x |   |  |
+| StringIndexer   | x | x |  |
+| Tokenizer   | x |   |  |
+| VectorAssembler   | x | x |  |
 
 ### Classification
 
-* DecisionTreeClassifier
-* GradientBoostedTreeClassifier
-* LogisticRegression
-* OneVsRest
-* RandomForestClassifier
-* SupportVectorMachines
+| Transformer        | Spark           | Scikit-Learn  | TensorFlow |
+| ------------- |:-------------:| -----:| -----:|
+| DecisionTreeClassifier       | x |  |  |
+| GradientBoostedTreeClassifier   | x |  |  |
+| LogisticRegression       | x | x |  |
+| LogisticRegressionCv       | x |  |  |
+| NaiveBayesClassifier       | x |  |  |
+| OneVsRest       | x | x |  |
+| RandomForestClassifier       | x |  |  |
+| SupportVectorMachines       | x |  |  |
 
 ### Regression
 
-* DecisionTreeRegression
-* GradientBoostedTreeRegression
-* LinearRegression
-* RandomForestRegression
+| Transformer        | Spark           | Scikit-Learn  | TensorFlow |
+| ------------- |:-------------:| -----:| -----:|
+| DecisionTreeRegression       | x |  |  |
+| GradientBoostedTreeRegression   | x |  |  |
+| LinearRegression       | x | x |  |
+| RandomForestRegression   | x |  |  |
 
 ### Linear Algebra
 
