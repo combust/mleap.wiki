@@ -1,5 +1,3 @@
-# Setting up a Spark 2.0 notebook with MLeap an Toree
-
 ## Install Jupyter and Toree
 
 We are going to assume you already have the following installed:
