@@ -35,35 +35,45 @@ Code attribution: If you are borrowing the model code from Spark, make sure to a
 
 Note 1: Spark transformers that have inputs/outputs of `Array[T]` should be implemented with `Seq[T]` instead.
 
-#### Example Linear Regression Model
+#### Example One Hot Encoder Model
 
 ```scala
-package ml.combust.mleap.core.regression
+package ml.combust.mleap.core.feature
 
-import org.apache.spark.ml.linalg.Vector
-import org.apache.spark.ml.linalg.mleap.BLAS
+import org.apache.spark.ml.linalg.{Vector, Vectors}
 
-/** Class for linear regression model.
+/** Class for a one hot encoder model.
   *
-  * @param coefficients coefficients for linear regression
-  * @param intercept intercept for regression
+  * One hot encoders are used to vectorize nominal features
+  * in preparation for models such as linear regression or
+  * logistic regression where binary and not multinomial features
+  * are supported in the feature vector.
+  *
+  * @param size size of the output one hot vectors
   */
-case class LinearRegressionModel(coefficients: Vector,
-                                 intercept: Double) extends Serializable {
-  /** Alias for [[ml.combust.mleap.core.regression.LinearRegressionModel#predict]]
-    *
-    * @param features features for prediction
-    * @return prediction
-    */
-  def apply(features: Vector): Double = predict(features)
+case class OneHotEncoderModel(size: Int,
+                              dropLast: Boolean = true) extends Serializable {
+  private val oneValue = Array(1.0)
+  private val emptyIndices = Array[Int]()
+  private val emptyValues = Array[Double]()
 
-  /** Predict a value using this linear regression.
+  /** Turn a labeled feature into a one hot vector.
     *
-    * @param features features for prediction
-    * @return prediction
+    * @param label label to convert to a vector
+    * @return one hot vector representation of label
     */
-  def predict(features: Vector): Double = {
-    BLAS.dot(features, coefficients) + intercept
+  def apply(label: Double): Vector = {
+    val labelInt = label.toInt
+
+    if(label != labelInt) {
+      throw new IllegalArgumentException(s"invalid label: $label, must be integer")
+    }
+
+    if(label < size) {
+      Vectors.sparse(size, Array(labelInt), oneValue)
+    } else {
+      Vectors.sparse(size, emptyIndices, emptyValues)
+    }
   }
 }
 ```
@@ -103,26 +113,44 @@ The MLeap transformer allows you to execute your transformer on a LeapFrame. Thi
 
 All transformers inherit from [Transformer](https://github.com/combust-ml/mleap/blob/master/mleap-runtime/src/main/scala/ml/combust/mleap/runtime/transformer/Transformer.scala) and must supply a unique identifier string called `uid`. Transformers must also supply an implementation of the `#transform` method. For simple feature transformers that have only one input and output value, you can inherit from [FeatureTransformer](https://github.com/combust-ml/mleap/blob/master/mleap-runtime/src/main/scala/ml/combust/mleap/runtime/transformer/Transformer.scala) and implement the `#exec` value, which is an MLeap [UserDefinedFunction](https://github.com/combust-ml/mleap/blob/master/mleap-runtime/src/main/scala/ml/combust/mleap/runtime/function/UserDefinedFunction.scala). For more complex transformers, such as [RandomForestClassifier](), additional work will need to be done to implement the `#transform` method.
 
-### Example Feature Transformer
+### Example One Hot Encoder Transformer
 ```scala
-package ml.combust.mleap.example.transformer
+package ml.combust.mleap.runtime.transformer.feature
 
+import ml.combust.mleap.core.feature.OneHotEncoderModel
 import ml.combust.mleap.runtime.function.UserDefinedFunction
 import ml.combust.mleap.runtime.transformer.{FeatureTransformer, Transformer}
 
-/** Simple feature transformer.
-  *
-  * Takes in an input column with a Double value.
-  * Outputs a string column with a prefix and suffix around the input double.
+import scala.util.Try
+
+/**
+  * Created by hollinwilkins on 5/10/16.
   */
-case class ExampleFeatureTransformer(override val uid: String = Transformer.uniqueName("example"),
-                              override val inputCol: String,
-                              override val outputCol: String,
-                              prefix: String,
-                              suffix: String) extends FeatureTransformer {
-  override val exec: UserDefinedFunction = {
-    (value: Double) => s"$prefix.$value.$suffix"
-  }
+case class OneHotEncoder(override val uid: String = Transformer.uniqueName("one_hot_encoder"),
+                         override val inputCol: String,
+                         override val outputCol: String,
+                         model: OneHotEncoderModel) extends FeatureTransformer {
+  override val exec: UserDefinedFunction = (value: Double) => model(value)
+}
+```
+
+### Example String Indexer Transformer
+
+```scala
+package ml.combust.mleap.runtime.transformer.feature
+
+import ml.combust.mleap.core.feature.StringIndexerModel
+import ml.combust.mleap.runtime.function.UserDefinedFunction
+import ml.combust.mleap.runtime.transformer.{FeatureTransformer, Transformer}
+
+/**
+  * Created by hwilkins on 10/22/15.
+  */
+case class StringIndexer(override val uid: String = Transformer.uniqueName("string_indexer"),
+                         override val inputCol: String,
+                         override val outputCol: String,
+                         model: StringIndexerModel) extends FeatureTransformer {
+  val exec: UserDefinedFunction = (value: Any) => model(value.toString)
 }
 ```
 
@@ -184,6 +212,58 @@ The Op extends `ml.combust.bundle.op.OpNode`, that requires you to specify a Con
 __Hint__: if you're using intelliJ, you can quickly select members to implement using a shortcut (Command + I by default).
 
 __Note__: if implementing a vanilla Spark transformer, make sure to add the `opName` to `ml.combust.bundle.dsl.Bundle.BuiltinOps`.
+
+#### Example OpNode for One Hot Encoder
+
+```scala
+package ml.combust.mleap.bundle.ops.feature
+
+import ml.combust.bundle.BundleContext
+import ml.combust.bundle.dsl._
+import ml.combust.bundle.op.{OpModel, OpNode}
+import ml.combust.mleap.core.feature.OneHotEncoderModel
+import ml.combust.mleap.runtime.MleapContext
+import ml.combust.mleap.runtime.transformer.feature.OneHotEncoder
+
+/**
+  * Created by hollinwilkins on 10/24/16.
+  */
+class OneHotEncoderOp extends OpNode[MleapContext, OneHotEncoder, OneHotEncoderModel] {
+  override val Model: OpModel[MleapContext, OneHotEncoderModel] = new OpModel[MleapContext, OneHotEncoderModel] {
+    override val klazz: Class[OneHotEncoderModel] = classOf[OneHotEncoderModel]
+
+    override def opName: String = Bundle.BuiltinOps.feature.one_hot_encoder
+
+    override def store(model: Model, obj: OneHotEncoderModel)
+                      (implicit context: BundleContext[MleapContext]): Model = {
+      model.withAttr("size", Value.long(obj.size)).
+        withAttr("drop_last", Value.boolean(obj.dropLast))
+    }
+
+    override def load(model: Model)
+                     (implicit context: BundleContext[MleapContext]): OneHotEncoderModel = {
+      OneHotEncoderModel(size = model.value("size").getLong.toInt,
+        dropLast = model.value("drop_last").getBoolean)
+    }
+  }
+
+  override val klazz: Class[OneHotEncoder] = classOf[OneHotEncoder]
+
+  override def name(node: OneHotEncoder): String = node.uid
+
+  override def model(node: OneHotEncoder): OneHotEncoderModel = node.model
+
+  override def load(node: Node, model: OneHotEncoderModel)
+                   (implicit context: BundleContext[MleapContext]): OneHotEncoder = {
+    OneHotEncoder(uid = node.name,
+      inputCol = node.shape.standardInput.name,
+      outputCol = node.shape.standardOutput.name,
+      model = model)
+  }
+
+  override def shape(node: OneHotEncoder): Shape = Shape().withStandardIO(node.inputCol, node.outputCol)
+}
+```
 
 #### Example OpNode for String Indexer
 
@@ -295,6 +375,54 @@ class OneHotEncoderOp extends OpNode[MleapContext, OneHotEncoder, OneHotEncoderM
   }
 
   override def shape(node: OneHotEncoder): Shape = Shape().withStandardIO(node.inputCol, node.outputCol)
+}
+```
+
+#### Example OpNode for Spark String Indexer
+
+```scala
+package org.apache.spark.ml.bundle.ops.feature
+
+import ml.combust.bundle.BundleContext
+import ml.combust.bundle.op.{OpModel, OpNode}
+import ml.combust.bundle.dsl._
+import org.apache.spark.ml.bundle.SparkBundleContext
+import org.apache.spark.ml.feature.StringIndexerModel
+
+/**
+  * Created by hollinwilkins on 8/21/16.
+  */
+class StringIndexerOp extends OpNode[SparkBundleContext, StringIndexerModel, StringIndexerModel] {
+  override val Model: OpModel[SparkBundleContext, StringIndexerModel] = new OpModel[SparkBundleContext, StringIndexerModel] {
+    override val klazz: Class[StringIndexerModel] = classOf[StringIndexerModel]
+
+    override def opName: String = Bundle.BuiltinOps.feature.string_indexer
+
+    override def store(model: Model, obj: StringIndexerModel)
+                      (implicit context: BundleContext[SparkBundleContext]): Model = {
+      model.withAttr("labels", Value.stringList(obj.labels))
+    }
+
+    override def load(model: Model)
+                     (implicit context: BundleContext[SparkBundleContext]): StringIndexerModel = {
+      new StringIndexerModel(uid = "", labels = model.value("labels").getStringList.toArray)
+    }
+  }
+
+  override val klazz: Class[StringIndexerModel] = classOf[StringIndexerModel]
+
+  override def name(node: StringIndexerModel): String = node.uid
+
+  override def model(node: StringIndexerModel): StringIndexerModel = node
+
+  override def load(node: Node, model: StringIndexerModel)
+                   (implicit context: BundleContext[SparkBundleContext]): StringIndexerModel = {
+    new StringIndexerModel(uid = node.name, labels = model.labels).
+      setInputCol(node.shape.standardInput.name).
+      setOutputCol(node.shape.standardOutput.name)
+  }
+
+  override def shape(node: StringIndexerModel): Shape = Shape().withStandardIO(node.getInputCol, node.getOutputCol)
 }
 ```
 
