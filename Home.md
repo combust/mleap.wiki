@@ -60,8 +60,10 @@ MLeap is here to help you deploy your Spark transformers and pipelines into prod
 
 | Transformer        | Spark           | Scikit-Learn  | TensorFlow |
 | ------------- |:-------------:| -----:| -----:|
+| AFTSurvivalRegression |  |  |   |
 | DecisionTreeRegression       | x | x |  |
 | GradientBoostedTreeRegression   | x |  |  |
+| IsotonicRegression |  |  |  |
 | LinearRegression       | x | x |  |
 | RandomForestRegression   | x | x |  |
 
