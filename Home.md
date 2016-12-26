@@ -62,7 +62,7 @@ MLeap is here to help you deploy your Spark transformers and pipelines into prod
 | ------------- |:-------------:| -----:| -----:|
 | AFTSurvivalRegression |  |  |   |
 | DecisionTreeRegression       | x | x |  |
-| GeneralizedLinearRegression | x |  |  |
+| GeneralizedLinearRegression |  |  |  |
 | GradientBoostedTreeRegression   | x |  |  |
 | IsotonicRegression |  |  |  |
 | LinearRegression       | x | x |  |
