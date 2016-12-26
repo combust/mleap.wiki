@@ -20,6 +20,7 @@ MLeap is here to help you deploy your Spark transformers and pipelines into prod
 | ------------- |:-------------:| -----:| -----:|
 | Binarizer       | x | x |  |
 | Bucketizer       | x |   |  |
+| CountVectorizer       |  |   |  |
 | ElementwiseProduct       | x | x |  |
 | HashingTermFrequency   | x | x |  |
 | Imputer   | x | x |  |
@@ -30,6 +31,7 @@ MLeap is here to help you deploy your Spark transformers and pipelines into prod
 | Normalizer   | x |   |  |
 | OneHotEncoder   | x | x |  |
 | PCA   | x | x |  |
+| QuantileDiscretizer | x |  |  |
 | PolynomialExpansion   | x | x |  |
 | ReverseStringIndexer   | x | x |  |
 | StandardScaler   | x | x |  |
