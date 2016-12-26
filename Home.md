@@ -29,7 +29,7 @@ MLeap is here to help you deploy your Spark transformers and pipelines into prod
 | Ngram   | x |   |  |
 | Normalizer   | x |   |  |
 | OneHotEncoder   | x | x |  |
-| PCA   | x |  |  |
+| PCA   | x | x |  |
 | PolynomialExpansion   | x | x |  |
 | ReverseStringIndexer   | x | x |  |
 | StandardScaler   | x | x |  |
