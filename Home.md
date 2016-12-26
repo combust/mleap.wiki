@@ -26,6 +26,7 @@ MLeap is here to help you deploy your Spark transformers and pipelines into prod
 | HashingTermFrequency   | x | x |  |
 | Imputer   | x | x |  |
 | Interaction   | x | x |  |
+| LSH | x |  |  |
 | MaxAbsScaler   | x |   |  |
 | MinMaxScaler   | x | x |  |
 | Ngram   | x |   |  |
