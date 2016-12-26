@@ -42,23 +42,23 @@ MLeap is here to help you deploy your Spark transformers and pipelines into prod
 
 | Transformer        | Spark           | Scikit-Learn  | TensorFlow |
 | ------------- |:-------------:| -----:| -----:|
-| DecisionTreeClassifier       | x |  |  |
+| DecisionTreeClassifier       | x | x |  |
 | GradientBoostedTreeClassifier   | x |  |  |
 | LogisticRegression       | x | x |  |
 | LogisticRegressionCv       | x | x |  |
 | NaiveBayesClassifier       | x |  |  |
 | OneVsRest       | x | x |  |
-| RandomForestClassifier       | x |  |  |
+| RandomForestClassifier       | x | x |  |
 | SupportVectorMachines       | x |  |  |
 
 ### Regression
 
 | Transformer        | Spark           | Scikit-Learn  | TensorFlow |
 | ------------- |:-------------:| -----:| -----:|
-| DecisionTreeRegression       | x |  |  |
+| DecisionTreeRegression       | x | x |  |
 | GradientBoostedTreeRegression   | x |  |  |
 | LinearRegression       | x | x |  |
-| RandomForestRegression   | x |  |  |
+| RandomForestRegression   | x | x |  |
 
 ### Linear Algebra
 
