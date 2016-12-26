@@ -61,6 +61,16 @@ MLeap is here to help you deploy your Spark transformers and pipelines into prod
 | LinearRegression       | x | x |  |
 | RandomForestRegression   | x | x |  |
 
+
+### Clustering
+
+| Transformer        | Spark           | Scikit-Learn  | TensorFlow |
+| ------------- |:-------------:| -----:| -----:|
+| BisectingKMeans       |  |  |  |
+| GaussianMixtureModel   | x |  |  |
+| KMeans       | x |  |  |
+| LDA       |  |  |  |
+
 ### Linear Algebra
 
 * CholeskyDecomposition
