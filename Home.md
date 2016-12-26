@@ -54,7 +54,7 @@ MLeap is here to help you deploy your Spark transformers and pipelines into prod
 | OneVsRest       | x |  |  |
 | RandomForestClassifier       | x | x |  |
 | SupportVectorMachines       | x | x |  |
-| MultiLevelPerceptron | x |  |  |
+| MultiLayerPerceptron | x |  |  |
 
 ### Regression
 
