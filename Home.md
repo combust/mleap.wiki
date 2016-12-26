@@ -47,9 +47,9 @@ MLeap is here to help you deploy your Spark transformers and pipelines into prod
 | LogisticRegression       | x | x |  |
 | LogisticRegressionCv       | x | x |  |
 | NaiveBayesClassifier       | x |  |  |
-| OneVsRest       | x | x |  |
+| OneVsRest       | x |  |  |
 | RandomForestClassifier       | x | x |  |
-| SupportVectorMachines       | x |  |  |
+| SupportVectorMachines       | x | x |  |
 
 ### Regression
 
