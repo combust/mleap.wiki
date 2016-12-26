@@ -35,7 +35,7 @@ MLeap is here to help you deploy your Spark transformers and pipelines into prod
 | StandardScaler   | x | x |  |
 | StopWordsRemover   | x |   |  |
 | StringIndexer   | x | x |  |
-| Tokenizer   | x |   |  |
+| Tokenizer   | x | x |  |
 | VectorAssembler   | x | x |  |
 
 ### Classification
