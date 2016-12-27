@@ -39,6 +39,8 @@ var test = spark.sqlContext.read.format("com.databricks.spark.csv").
                  load(testDatasetPath)
 ```
 
+You can download the [training](https://s3-us-west-2.amazonaws.com/mleap-demo/mnist/mnist_train.csv.gz) and [test](https://s3-us-west-2.amazonaws.com/mleap-demo/mnist/mnist_test.csv.gz) dataset (gzipped from s3) and of course you'll have to adjust the `datasetPath` and `testDatasetPath`.
+
 #### Build the ML Data Pipeline
 
 ```scala
@@ -118,7 +120,7 @@ modelFile.close()
 
 ### Deserialize to MLeap and Score New Data
 
-The goal of this step is to show how to deserialize a `bundle` and use it to score LeapFrames without any Spark dependencies.
+The goal of this step is to show how to deserialize a `bundle` and use it to score LeapFrames without any Spark dependencies. You can download the [mnist.json](https://s3-us-west-2.amazonaws.com/mleap-demo/mnist/mnist.json) from our s3 bucket.
 
 ```scala
 import ml.combust.bundle.BundleFile
