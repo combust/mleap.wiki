@@ -2,6 +2,7 @@ MLeap is here to help you deploy your Spark transformers and pipelines into prod
 
 ## Tutorials
 
+* [Serializing a Spark ML Pipeline and Serving with MLeap](https://github.com/combust-ml/mleap/wiki/Serializing-a-Spark-ML-Pipeline-and-Scoring-with-MLeap)
 * [Setting up a Spark 2.0 notebook with MLeap and Toree](https://github.com/combust-ml/mleap/wiki/Setting-up-a-Spark-2.0-notebook-with-MLeap-and-Toree)
 * [Setting up PySpark 2.0 notebook with MLeap and Toree](https://github.com/combust-ml/mleap/wiki/Setting-up-a-Spark-2.0-notebook-with-MLeap-and-Toree)
 * [Setting up Scikit-Learn with MLeap](https://github.com/combust-ml/mleap/wiki/Setting-up-a-Scikit-Learn-notebook-with-MLeap-and-Jupyter)
