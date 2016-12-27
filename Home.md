@@ -74,7 +74,7 @@ MLeap is here to help you deploy your Spark transformers and pipelines into prod
 
 | Transformer        | Spark           | Scikit-Learn  | TensorFlow |
 | ------------- |:-------------:| -----:| -----:|
-| BisectingKMeans       |  |  |  |
+| BisectingKMeans       | x |  |  |
 | GaussianMixtureModel   | x |  |  |
 | KMeans       | x |  |  |
 | LDA       |  |  |  |
