@@ -71,7 +71,7 @@ MLeap extends scikit-learn's functionality to be able to serialize and deploy sc
 | DecisionTreeRegression       | x | x |  |
 | GeneralizedLinearRegression |  |  |  |
 | GradientBoostedTreeRegression   | x |  |  |
-| IsotonicRegression |  |  |  |
+| IsotonicRegression | x |  |  |
 | LinearRegression       | x | x |  |
 | RandomForestRegression   | x | x |  |
 
