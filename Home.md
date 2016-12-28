@@ -1,4 +1,10 @@
-MLeap is here to help you deploy your Spark transformers and pipelines into production, without a Spark context.
+## MLeap For Spark
+
+MLeap deploys Spark ML (and some MLlib) transformers and pipelines in production without a Spark Context.
+
+## MLeap For Scikit-Learn
+
+MLeap extends scikit-learn's functionality to be able to serialize and deploy scikit transformers, pipelines and feature unions without any dependencies on scikit (numpy, scipy, c++ libraries). It also serializes transformers and pipelines as Spark, so you can load and deploy your scikit pipelines on Spark infrastructure with a few lines of code.
 
 ## Tutorials
 
