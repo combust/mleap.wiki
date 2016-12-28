@@ -1,6 +1,6 @@
 ## MLeap For Spark
 
-MLeap deploys Spark ML (and some MLlib) transformers and pipelines in production without a Spark Context.
+MLeap deploys Spark ML (and some MLlib) transformers and pipelines to production without a Spark Context.
 
 ## MLeap For Scikit-Learn
 
