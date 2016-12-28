@@ -26,15 +26,19 @@ MLeap extends scikit-learn's functionality to be able to serialize and deploy sc
 | Transformer        | Spark           | Scikit-Learn  | TensorFlow |
 | ------------- |:-------------:| -----:| -----:|
 | Binarizer       | x | x |  |
+| BucketedRandomProjectionLSH | | | |
 | Bucketizer       | x |   |  |
 | ChiSqSelector | x |  |  |
 | CountVectorizer       | x |   |  |
+| DCT | | | |
 | ElementwiseProduct       | x | x |  |
 | HashingTermFrequency   | x | x |  |
+| IDF | | | |
 | Imputer   | x | x |  |
 | Interaction   | x | x |  |
 | LSH |  |  |  |
 | MaxAbsScaler   | x |   |  |
+| MinHashLSH | | | |
 | MinMaxScaler   | x | x |  |
 | Ngram   | x |   |  |
 | Normalizer   | x |   |  |
@@ -48,6 +52,9 @@ MLeap extends scikit-learn's functionality to be able to serialize and deploy sc
 | StringIndexer   | x | x |  |
 | Tokenizer   | x | x |  |
 | VectorAssembler   | x | x |  |
+| VectorIndexer | | | |
+| VectorSlicer | | | |
+| WordToVector | | | |
 
 ### Classification
 
