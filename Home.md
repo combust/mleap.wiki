@@ -36,7 +36,6 @@ MLeap extends scikit-learn's functionality to be able to serialize and deploy sc
 | IDF | | | |
 | Imputer   | x | x |  |
 | Interaction   | x | x |  |
-| LSH |  |  |  |
 | MaxAbsScaler   | x |   |  |
 | MinHashLSH | | | |
 | MinMaxScaler   | x | x |  |
