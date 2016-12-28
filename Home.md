@@ -85,6 +85,12 @@ MLeap extends scikit-learn's functionality to be able to serialize and deploy sc
 | KMeans       | x |  |  |
 | LDA       |  |  |  |
 
+### Extensions
+| Transformer        | Spark           | Scikit-Learn  | TensorFlow | Description |
+| ------------- |:-------------:| -----:| -----:|
+| MathUnary       | x |  |  | Simple set of unary mathematical operations |
+| MathBinary   | x |  |  | Simple set of binary mathematical operations |
+
 ### Linear Algebra
 
 * CholeskyDecomposition
