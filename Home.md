@@ -69,7 +69,7 @@ MLeap extends scikit-learn's functionality to be able to serialize and deploy sc
 | ------------- |:-------------:| -----:| -----:|
 | AFTSurvivalRegression | x |  |   |
 | DecisionTreeRegression       | x | x |  |
-| GeneralizedLinearRegression |  |  |  |
+| GeneralizedLinearRegression | x |  |  |
 | GradientBoostedTreeRegression   | x |  |  |
 | IsotonicRegression | x |  |  |
 | LinearRegression       | x | x |  |
