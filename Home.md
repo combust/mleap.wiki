@@ -21,7 +21,7 @@ MLeap is here to help you deploy your Spark transformers and pipelines into prod
 | ------------- |:-------------:| -----:| -----:|
 | Binarizer       | x | x |  |
 | Bucketizer       | x |   |  |
-| ChiSqSelector |  |  |  |
+| ChiSqSelector | x |  |  |
 | CountVectorizer       |  |   |  |
 | ElementwiseProduct       | x | x |  |
 | HashingTermFrequency   | x | x |  |
