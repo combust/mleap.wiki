@@ -1,12 +1,12 @@
-This tutorial shows you how to use MLeap and Bundle.ML components to export a trained Spark ML Pipeline and use MLeap to transform new data without any dependency on Spark.
+This tutorial shows you how to use MLeap and Bundle.ML components to export a trained Spark ML Pipeline and use MLeap to transform new data without any dependencies on the Spark Context.
 
-We will construct an ML Pipeline comprised of a Vector Assembler, a Binarizer, PCA and a Random Forest Model for handwritten image classification on the MNIST dataset.
+We will construct an ML Pipeline comprised of a Vector Assembler, a Binarizer, PCA and a Random Forest Model for handwritten image classification on the MNIST dataset. The goal of this exercise is not to train the optimal model, but rather to demonstrate the simplicity of going from training a pipeline in Spark and deploying that same pipeline (data processing + the algorithm) outside of Spark.
 
-The code for this tutorial is split up into two parts to demonstrate MLeap's independence on Spark:
+The code for this tutorial is split up into two parts:
 * Spark ML Pipeline Code: Vanilla/out-of-the-box Spark code to train the ML Pipeline, which we serialize to Bundle.ML
 * MLeap Code: Load the serialized Bundle to Mleap and transform Leap Frames
 
-Before we begin, let's cover some terms:
+Some terms before we begin:
 
 #### Nouns
 
