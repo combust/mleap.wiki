@@ -30,7 +30,7 @@ MLeap extends scikit-learn's functionality to be able to serialize and deploy sc
 | Bucketizer       | x |   |  |
 | ChiSqSelector | x |  |  |
 | CountVectorizer       | x |   |  |
-| DCT | | | |
+| DCT | x | | |
 | ElementwiseProduct       | x | x |  |
 | HashingTermFrequency   | x | x |  |
 | IDF | x | | |
