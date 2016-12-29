@@ -33,7 +33,7 @@ MLeap extends scikit-learn's functionality to be able to serialize and deploy sc
 | DCT | | | |
 | ElementwiseProduct       | x | x |  |
 | HashingTermFrequency   | x | x |  |
-| IDF | | | |
+| IDF | x | | |
 | Imputer   | x | x |  |
 | Interaction   | x | x |  |
 | MaxAbsScaler   | x |   |  |
