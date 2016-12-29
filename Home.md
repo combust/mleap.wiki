@@ -63,7 +63,7 @@ MLeap extends scikit-learn's functionality to be able to serialize and deploy sc
 | GradientBoostedTreeClassifier   | x |  |  |
 | LogisticRegression       | x | x |  |
 | LogisticRegressionCv       | x | x |  |
-| NaiveBayesClassifier       | x |  |  |
+| NaiveBayesClassifier       | |  |  |
 | OneVsRest       | x |  |  |
 | RandomForestClassifier       | x | x |  |
 | SupportVectorMachines       | x | x |  |
