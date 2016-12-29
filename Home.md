@@ -51,7 +51,7 @@ MLeap extends scikit-learn's functionality to be able to serialize and deploy sc
 | StringIndexer   | x | x |  |
 | Tokenizer   | x | x |  |
 | VectorAssembler   | x | x |  |
-| VectorIndexer | | | |
+| VectorIndexer | x | | |
 | VectorSlicer | x | | |
 | WordToVector | x | | |
 
