@@ -58,7 +58,7 @@ MLeap extends scikit-learn's functionality to be able to serialize and deploy sc
 ### Classification
 
 | Transformer        | Spark| MLeap | Scikit-Learn  | TensorFlow |
-| ------------- |:-------------:| -----:| -----:|
+| ------------- |:-------------:|---:|-----:| -----:|
 | DecisionTreeClassifier       | x | x | x |  |
 | GradientBoostedTreeClassifier   | x | x |  |  |
 | LogisticRegression       | x | x | x |  |
@@ -72,7 +72,7 @@ MLeap extends scikit-learn's functionality to be able to serialize and deploy sc
 ### Regression
 
 | Transformer        | Spark | MLeap | Scikit-Learn  | TensorFlow |
-| ------------- |:-------------:| -----:| -----:|
+| ------------- |:-------------:|---:|-----:| -----:|
 | AFTSurvivalRegression | x | x |  |   |
 | DecisionTreeRegression       | x | x | x |  |
 | GeneralizedLinearRegression | x | x |  |  |
