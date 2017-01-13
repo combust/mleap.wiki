@@ -23,85 +23,81 @@ MLeap extends scikit-learn's functionality to be able to serialize and deploy sc
 
 ### Features
 
-| Transformer        | Spark           | Scikit-Learn  | TensorFlow |
-| ------------- |:-------------:| -----:| -----:|
-| Binarizer       | x | x |  |
-| BucketedRandomProjectionLSH | x | | |
-| Bucketizer       | x |   |  |
-| ChiSqSelector | x |  |  |
-| CountVectorizer       | x |   |  |
-| DCT | x | | |
-| ElementwiseProduct       | x | x |  |
-| HashingTermFrequency   | x | x |  |
-| IDF | x | | |
-| Imputer   | x | x |  |
-| Interaction   | x | x |  |
-| MaxAbsScaler   | x |   |  |
-| MinHashLSH | x | | |
-| MinMaxScaler   | x | x |  |
-| Ngram   | x |   |  |
-| Normalizer   | x |   |  |
+| Transformer        | Spark | MLeap           | Scikit-Learn  | TensorFlow |
+| ------------- |:---:|-------------:| -----:| -----:|
+| Binarizer       | x | x | x |  |
+| BucketedRandomProjectionLSH | x | x | | |
+| Bucketizer       | x | x |   |  |
+| ChiSqSelector | x | x |  |  |
+| CountVectorizer       | x | x |   |  |
+| DCT | x | x | | |
+| ElementwiseProduct       | x | x | x |  |
+| HashingTermFrequency   | x | x | x |  |
+| IDF | x | x | | |
+| Imputer   | x | x | x |  |
+| Interaction   | x | x | x |  |
+| MaxAbsScaler   | x | x |   |  |
+| MinHashLSH | x | x | | |
+| MinMaxScaler   | x | x | x |  |
+| Ngram   | x | x |   |  |
+| Normalizer   | x | x |   |  |
 | OneHotEncoder   | x | x |  |
-| PCA   | x | x |  |
-| QuantileDiscretizer | x |  |  |
-| PolynomialExpansion   | x | x |  |
-| ReverseStringIndexer   | x | x |  |
-| StandardScaler   | x | x |  |
-| StopWordsRemover   | x |   |  |
-| StringIndexer   | x | x |  |
-| Tokenizer   | x | x |  |
-| VectorAssembler   | x | x |  |
-| VectorIndexer | x | | |
-| VectorSlicer | x | | |
-| WordToVector | x | | |
+| PCA   | x | x | x |  |
+| QuantileDiscretizer | x | x |  |  |
+| PolynomialExpansion   | x | x | x |  |
+| ReverseStringIndexer   | x | x | x |  |
+| StandardScaler   | x | x | x |  |
+| StopWordsRemover   | x | x |   |  |
+| StringIndexer   | x | x | x |  |
+| Tokenizer   | x | x | x |  |
+| VectorAssembler   | x | x | x |  |
+| VectorIndexer | x | x | | |
+| VectorSlicer | x | x | | |
+| WordToVector | x | x | | |
 
 ### Classification
 
 | Transformer        | Spark           | Scikit-Learn  | TensorFlow |
 | ------------- |:-------------:| -----:| -----:|
-| DecisionTreeClassifier       | x | x |  |
-| GradientBoostedTreeClassifier   | x |  |  |
-| LogisticRegression       | x | x |  |
-| LogisticRegressionCv       | x | x |  |
-| NaiveBayesClassifier       | x |  |  |
-| OneVsRest       | x |  |  |
-| RandomForestClassifier       | x | x |  |
-| SupportVectorMachines       | x | x |  |
-| MultiLayerPerceptron | x |  |  |
+| DecisionTreeClassifier       | x | x | x |  |
+| GradientBoostedTreeClassifier   | x | x |  |  |
+| LogisticRegression       | x | x | x |  |
+| LogisticRegressionCv       | x | x | x |  |
+| NaiveBayesClassifier       | x | x |  |  |
+| OneVsRest       | x | x |  |  |
+| RandomForestClassifier       | x | x | x |  |
+| SupportVectorMachines       | x | x | x |  |
+| MultiLayerPerceptron | x | x |  |  |
 
 ### Regression
 
 | Transformer        | Spark           | Scikit-Learn  | TensorFlow |
 | ------------- |:-------------:| -----:| -----:|
-| AFTSurvivalRegression | x |  |   |
-| DecisionTreeRegression       | x | x |  |
-| GeneralizedLinearRegression | x |  |  |
-| GradientBoostedTreeRegression   | x |  |  |
-| IsotonicRegression | x |  |  |
-| LinearRegression       | x | x |  |
-| RandomForestRegression   | x | x |  |
+| AFTSurvivalRegression | x | x |  |   |
+| DecisionTreeRegression       | x | x | x |  |
+| GeneralizedLinearRegression | x | x |  |  |
+| GradientBoostedTreeRegression   | x | x |  |  |
+| IsotonicRegression | x | x |  |  |
+| LinearRegression       | x | x | x |  |
+| RandomForestRegression   | x | x | x |  |
 
 
 ### Clustering
 
-| Transformer        | Spark           | Scikit-Learn  | TensorFlow |
-| ------------- |:-------------:| -----:| -----:|
-| BisectingKMeans       | x |  |  |
-| GaussianMixtureModel   | x |  |  |
-| KMeans       | x |  |  |
-| LDA       |  |  |  |
+| Transformer        | Spark | MLeap | Scikit-Learn  | TensorFlow |
+| ------------- |:-------------:|----:|-----:| -----:|
+| BisectingKMeans       | x | x |  |  |
+| GaussianMixtureModel   | x | x |  |  |
+| KMeans       | x | x |  |  |
+| LDA       | x |  |  |  |
 
 ### Extensions
-| Transformer        | Spark           | Scikit-Learn  | TensorFlow | Description |
-| ------------- |:-------------:| -----:| -----:|:-----|
-| MathUnary       | x | x |  | Simple set of unary mathematical operations |
-| MathBinary   | x | x |  | Simple set of binary mathematical operations |
+| Transformer        | Spark | MLeap | Scikit-Learn  | TensorFlow | Description |
+| ------------- |:-------------:|---:|-----:| -----:|:-----|
+| MathUnary       | x | x | x |  | Simple set of unary mathematical operations |
+| MathBinary   | x | x | x |  | Simple set of binary mathematical operations |
 
 ### Recommendation
-| Transformer        | Spark           | Scikit-Learn  | TensorFlow |
-| ------------- |:-------------:| -----:| -----:|
-| ALS       |  |  |  |
-
-### Linear Algebra
-
-* CholeskyDecomposition
+| Transformer        | Spark | MLeap | Scikit-Learn  | TensorFlow |
+| ------------- |:-------------:|---:|-----:| -----:|
+| ALS       | x |  |  |  |
