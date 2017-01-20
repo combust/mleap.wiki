@@ -41,6 +41,8 @@ var test = spark.sqlContext.read.format("com.databricks.spark.csv").
 
 You can download the [training](https://s3-us-west-2.amazonaws.com/mleap-demo/mnist/mnist_train.csv.gz) and [test](https://s3-us-west-2.amazonaws.com/mleap-demo/mnist/mnist_test.csv.gz) dataset (gzipped from s3) and of course you'll have to adjust the `datasetPath` and `testDatasetPath`.
 
+The original data is hosted on [Yann LeCun's website](http://yann.lecun.com/exdb/mnist/).
+
 #### Build the ML Data Pipeline
 
 ```scala
