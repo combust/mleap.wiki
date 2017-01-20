@@ -83,7 +83,7 @@ val datasetPcaFeaturesOnly = datasetWithFeatures.select(stringIndexer.getOutputC
 val datasetPcaFeaturesOnlyPersisted = datasetPcaFeaturesOnly.persist()
 ```
 
-We could make the random forest model be part of the same pipeline, however, there is an existing bug ([SPARK-16845](https://issues.apache.org/jira/browse/SPARK-16845)] that prevents us from doing that.
+We could make the random forest model be part of the same pipeline, however, there is an existing bug ([SPARK-16845](https://issues.apache.org/jira/browse/SPARK-16845)] that prevents us from doing that (will be fixed in 2.2.0).
 
 #### Train a Random Forest Model
 ```scala 
@@ -104,7 +104,7 @@ val rfModel = rf.fit(datasetPcaFeaturesOnlyPersisted)
 ```scala
 import org.apache.spark.ml.mleap.SparkUtil
 
-val pipeline = SparkUtil.createPipelineModel(uid = "pipeline", Array(featurePipeline, rf))
+val pipeline = SparkUtil.createPipelineModel(uid = "pipeline", Array(featureModel, rf))
 
 import ml.combust.bundle.BundleFile
 import ml.combust.mleap.spark.SparkSupport._
