@@ -106,7 +106,7 @@ val rfModel = rf.fit(datasetPcaFeaturesOnlyPersisted)
 ```scala
 import org.apache.spark.ml.mleap.SparkUtil
 
-val pipeline = SparkUtil.createPipelineModel(uid = "pipeline", Array(featureModel, rf))
+val pipeline = SparkUtil.createPipelineModel(uid = "pipeline", Array(featureModel, rfModel))
 
 import ml.combust.bundle.BundleFile
 import ml.combust.mleap.spark.SparkSupport._
