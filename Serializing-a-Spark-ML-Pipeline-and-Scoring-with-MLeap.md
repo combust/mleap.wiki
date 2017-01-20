@@ -108,16 +108,10 @@ import org.apache.spark.ml.mleap.SparkUtil
 
 val pipeline = SparkUtil.createPipelineModel(uid = "pipeline", Array(featureModel, rfModel))
 
-import ml.combust.bundle.BundleFile
-import ml.combust.mleap.spark.SparkSupport._
-
-val modelFile = BundleFile("/tmp/mnist-spark-pipeline.zip")
-pipeline.write.
-  overwrite.
-  name("simple-pipeline").
-  save(dest)
-
-modelFile.close()
+val sbc = SparkBundleContext()
+for(bf <- managed(BundleFile("jar:file:/tmp/mnist.model.rf.zip"))) {
+        pipeline.writeBundle.save(bf)(sbc).get
+      }
 ```
 
 ### Deserialize to MLeap and Score New Data
