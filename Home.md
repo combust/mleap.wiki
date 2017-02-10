@@ -1,3 +1,7 @@
+## DOCUMENTATION HAS MOVED!
+
+Please see our complete documentation at [http://mleap-docs.combust.ml](http://mleap-docs.combust.ml).
+
 ## MLeap For Spark
 
 MLeap deploys Spark ML (and some MLlib) transformers and pipelines to production without a Spark Context.
